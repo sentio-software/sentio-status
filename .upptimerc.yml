@@ -1,31 +1,38 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+# Sentio's status page (SEN-663, Joshua, 12 Dec 2026). It runs on GitHub Actions and GitHub Pages,
+# so it stays up when Cloudflare is down. Each check is one GET of the service's health path,
+# with no credentials. A service may answer that path its own way (200, a redirect, or 404),
+# so only a 5xx answer or no answer counts as down, as in sentio-cloudflare's cutover-routes check.
+owner: sentio-software
+repo: sentio-status
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: Booking
+    url: https://book.sala.studio/v1/booking/health
+    expectedStatusCodes: [200, 301, 302, 303, 307, 308, 401, 403, 404, 405]
+  - name: Timetable
+    url: https://timetable.sala.studio/v1/booking/health
+    expectedStatusCodes: [200, 301, 302, 303, 307, 308, 401, 403, 404, 405]
+  - name: Admin portal
+    url: https://admin.sala.studio/v1/booking/health
+    expectedStatusCodes: [200, 301, 302, 303, 307, 308, 401, 403, 404, 405]
+  - name: Staff app
+    url: https://team.sala.studio/v1/booking/health
+    expectedStatusCodes: [200, 301, 302, 303, 307, 308, 401, 403, 404, 405]
+  - name: Pulse
+    url: https://pulse.sala.studio/v1/booking/health
+    expectedStatusCodes: [200, 301, 302, 303, 307, 308, 401, 403, 404, 405]
+  - name: Payments and email events
+    url: https://hooks.sala.studio/v1/booking/health
+    expectedStatusCodes: [200, 301, 302, 303, 307, 308, 401, 403, 404, 405]
+  - name: Sentio platform
+    url: https://api.sentio.nz/v1/booking/health
+    expectedStatusCodes: [200]
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  baseUrl: /sentio-status
+  name: Sentio status
+  introTitle: "Is Sentio working?"
+  introMessage: "Live checks of Sala's booking, timetable, admin portal, staff app and Pulse, every few minutes. This page runs outside Sentio's own servers, so it stays up when they are down. If a service shows down, we already know and are working on it."
   navbar:
     - title: Status
       href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
-
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
