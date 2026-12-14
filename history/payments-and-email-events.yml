@@ -1,7 +1,7 @@
 url: https://hooks.sala.studio/v1/booking/health
 status: up
-code: 404
-responseTime: 500
-lastUpdated: 2026-12-13T09:51:10.005Z
+code: 200
+responseTime: 1071
+lastUpdated: 2026-12-14T10:20:29.634Z
 startTime: 2026-12-12T08:15:11.666Z
 generator: Upptime <https://github.com/upptime/upptime>
